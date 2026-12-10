@@ -51,6 +51,7 @@ func _process(delta: float) -> void:
 		while true:
 			if timer.is_stopped():
 				win_screen.visible = true
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 				break
 			await get_tree().create_timer(randf_range(4, 6)).timeout
 			_random_order(true, 100.0 / randf_range(15, 30))
