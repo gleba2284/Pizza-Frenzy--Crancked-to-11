@@ -1,0 +1,844 @@
+[gd_scene format=3 uid="uid://iw0b1wvhul2h"]
+
+[ext_resource type="Texture2D" uid="uid://uh1c3qb2sdu4" path="res://Assets/Textures/StartsEmpty.png" id="1_6pypa"]
+[ext_resource type="Script" uid="uid://dj37yqqdsjqqv" path="res://Assets/Scripts/Game_manager.gd" id="1_h5qsp"]
+[ext_resource type="Texture2D" uid="uid://dmh10xv1j2yru" path="res://Assets/Textures/Wood texture.png" id="1_kwblh"]
+[ext_resource type="Texture2D" uid="uid://cvr4pp1l0wyvo" path="res://Assets/Textures/Stars.png" id="2_s4ycj"]
+[ext_resource type="Texture2D" uid="uid://bghyg6ysbwq8k" path="res://Assets/Textures/Tray.png" id="2_wkehv"]
+[ext_resource type="Script" uid="uid://bnqrsntv50s1e" path="res://Assets/Scripts/Drag.gd" id="4_f5dhn"]
+[ext_resource type="Texture2D" uid="uid://bmkayegnvhtc7" path="res://Assets/Textures/Ingredients/Dough.png" id="5_7n1ip"]
+[ext_resource type="Texture2D" uid="uid://cjyr1qf4hsl1s" path="res://Assets/Textures/Ingredients/Cheese.png" id="7_0i17j"]
+[ext_resource type="Script" uid="uid://dlbaewticjfxg" path="res://Assets/Scripts/Order.gd" id="7_1njbh"]
+[ext_resource type="Texture2D" uid="uid://sl5cwgrkrx71" path="res://Assets/Textures/Ingredients/Pepperoni.png" id="8_muljk"]
+[ext_resource type="Script" uid="uid://dfku7tx27vs60" path="res://Assets/Scripts/hand.gd" id="8_obb38"]
+[ext_resource type="Texture2D" uid="uid://dlvk3uv45670e" path="res://Assets/Textures/Hand/Hand.png" id="8_una2h"]
+[ext_resource type="Texture2D" uid="uid://dks4jhl3g7n42" path="res://Assets/Textures/Ingredients/Sausage.png" id="9_22soc"]
+[ext_resource type="Texture2D" uid="uid://bo4yo0jx50l8i" path="res://Assets/Textures/Trashcan.png" id="10_0i17j"]
+[ext_resource type="Texture2D" uid="uid://c48qnacougdjg" path="res://Assets/Textures/Pizza Oven.png" id="10_una2h"]
+[ext_resource type="Script" uid="uid://bu10atdiejhk6" path="res://Assets/Scripts/Trashcan.gd" id="11_muljk"]
+[ext_resource type="Script" uid="uid://dfqdolk38jjgd" path="res://Assets/Scripts/pizza_oven.gd" id="11_obb38"]
+[ext_resource type="FontFile" uid="uid://clhmk7s78gxaf" path="res://Assets/Fonts/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="11_xycqk"]
+[ext_resource type="AudioStream" uid="uid://hynmbr5o0udi" path="res://Assets/Sounds/Trash.mp3" id="12_c16tw"]
+[ext_resource type="AudioStream" uid="uid://dfx8wleebw3ly" path="res://Assets/Sounds/Grab.wav" id="14_xxxt7"]
+[ext_resource type="Texture2D" uid="uid://b4shui51ix0ce" path="res://Assets/Textures/Deploy.png" id="15_s4ycj"]
+[ext_resource type="Script" uid="uid://ouk2ifqxd36p" path="res://Assets/Scripts/Deploy.gd" id="16_7n1ip"]
+[ext_resource type="AudioStream" uid="uid://btl6ubp1x64bt" path="res://Assets/Sounds/Ding.mp3" id="17_22soc"]
+[ext_resource type="AudioStream" uid="uid://brglthboa71sm" path="res://Assets/Sounds/Oven.mp3" id="19_wim1k"]
+[ext_resource type="AudioStream" uid="uid://bltnq58odkely" path="res://Assets/Sounds/Button.mp3" id="21_fq3cg"]
+[ext_resource type="PackedScene" uid="uid://dw663o8im6whe" path="res://Assets/Scenes/Fire.tscn" id="26_1njbh"]
+[ext_resource type="Texture2D" uid="uid://3ox6rvqjs6kb" path="res://Assets/Textures/Phone.png" id="27_iaf12"]
+[ext_resource type="Texture2D" uid="uid://csiwh3w3ls2o7" path="res://Assets/Textures/Button.png" id="28_ddmr4"]
+[ext_resource type="StyleBox" uid="uid://coyoyvuidy3qm" path="res://Assets/Scenes/ButtonModular.tres" id="28_xhogb"]
+[ext_resource type="Script" uid="uid://cxsblegio0cg" path="res://Assets/Scripts/SceneChange.gd" id="30_gbqsx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jeavj"]
+bg_color = Color(0.90625, 0, 0.27396065, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lyeot"]
+bg_color = Color(0, 1, 0.216856, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fvpbu"]
+radius = 7.4245124
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_una2h"]
+radius = 13.864501
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f5dhn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_muljk"]
+size = Vector2(6.3333282, 13.833336)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5dhn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fvpbu"]
+bg_color = Color(0, 0.890625, 0.3208247, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1cr0k"]
+radius = 12.659223
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7n1ip"]
+bg_color = Color(0.72265625, 0.003965965, 0, 1)
+corner_detail = 20
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xxxt7"]
+bg_color = Color(0.2640459, 0.84765625, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0i17j"]
+bg_color = Color(0.55078125, 0, 0.015471445, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_frovi"]
+texture = ExtResource("28_ddmr4")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+modulate_color = Color(0.57421875, 0.57421875, 0.57421875, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gue0w"]
+texture = ExtResource("28_ddmr4")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+modulate_color = Color(0.84375, 0.84375, 0.84375, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1490839549]
+script = ExtResource("1_h5qsp")
+
+[node name="Red" type="ColorRect" parent="." unique_id=167841388]
+visible = false
+top_level = true
+z_index = 999
+offset_left = -1063.0627
+offset_top = -495.0
+offset_right = 2227.0627
+offset_bottom = 1037.0
+color = Color(1, 0, 0.03137255, 0.28627452)
+
+[node name="Order" type="TextureRect" parent="." unique_id=1320773231]
+self_modulate = Color(1, 0.676264, 0.48496717, 1)
+custom_minimum_size = Vector2(16, 16.16)
+offset_left = -205.0
+offset_top = -528.0
+offset_right = -189.0
+offset_bottom = -511.84
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("5_7n1ip")
+expand_mode = 1
+script = ExtResource("7_1njbh")
+
+[node name="Ingredients" type="Node2D" parent="Order" unique_id=1897729001]
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="Cheese" type="TextureRect" parent="Order/Ingredients" unique_id=2005731153]
+z_index = 1
+custom_minimum_size = Vector2(16, 16.16)
+offset_left = 0.2376709
+offset_right = 16.23767
+offset_bottom = 16.160002
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("7_0i17j")
+expand_mode = 1
+
+[node name="Pepperoni" type="TextureRect" parent="Order/Ingredients" unique_id=100981062]
+z_index = 2
+custom_minimum_size = Vector2(16, 16.16)
+offset_left = 0.2376709
+offset_right = 16.23767
+offset_bottom = 16.160002
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("8_muljk")
+expand_mode = 1
+
+[node name="Sausage" type="TextureRect" parent="Order/Ingredients" unique_id=258626932]
+z_index = 3
+custom_minimum_size = Vector2(16, 16.16)
+offset_left = 0.2376709
+offset_right = 16.23767
+offset_bottom = 16.160002
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("9_22soc")
+expand_mode = 1
+
+[node name="Patience" type="ProgressBar" parent="Order" unique_id=544272712]
+layout_mode = 0
+offset_left = 0.23766577
+offset_top = 17.58563
+offset_right = 15.972163
+offset_bottom = 19.89953
+theme_override_styles/background = SubResource("StyleBoxFlat_jeavj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lyeot")
+step = 0.0
+value = 100.0
+show_percentage = false
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=794252468]
+position = Vector2(576, 324)
+ignore_rotation = false
+
+[node name="Stars" type="TextureProgressBar" parent="." unique_id=553611703]
+top_level = true
+z_index = 100
+offset_left = 373.0
+offset_top = 528.00006
+offset_right = 536.0
+offset_bottom = 564.00006
+scale = Vector2(2.5677505, 2.5677505)
+step = 0.0
+value = 50.0
+texture_under = ExtResource("1_6pypa")
+texture_progress = ExtResource("2_s4ycj")
+
+[node name="Table" type="Node" parent="." unique_id=817211799]
+
+[node name="Table" type="TextureRect" parent="Table" unique_id=427149328]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2561.7007
+offset_top = -1467.9996
+offset_right = -1875.7168
+offset_bottom = -1038.4158
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.3658628, 3.3658628)
+size_flags_horizontal = 19
+size_flags_vertical = 19
+texture = ExtResource("1_kwblh")
+stretch_mode = 1
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Table" unique_id=975742706]
+anchors_preset = -1
+anchor_left = 0.028
+anchor_top = 0.035
+anchor_right = 0.028
+anchor_bottom = 0.035
+offset_left = 626.74396
+offset_top = 0.31996918
+offset_right = 847.48987
+offset_bottom = 60.944084
+scale = Vector2(2.1608553, 2.1608553)
+texture = ExtResource("2_wkehv")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Orders" type="NinePatchRect" parent="Table" unique_id=924435345]
+anchors_preset = -1
+anchor_left = 0.028
+anchor_top = 0.035
+anchor_right = 0.028
+anchor_bottom = 0.035
+offset_left = 397.744
+offset_top = 0.3199997
+offset_right = 501.4066
+offset_bottom = 80.38088
+scale = Vector2(2.1608553, 2.1608553)
+texture = ExtResource("2_wkehv")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="ColorRect" type="ColorRect" parent="Table/Orders" unique_id=380485247]
+layout_mode = 0
+offset_left = 4.627797
+offset_top = 4.627797
+offset_right = 98.57209
+offset_bottom = 73.58198
+color = Color(0, 0, 0, 1)
+
+[node name="FlowContainer" type="FlowContainer" parent="Table/Orders/ColorRect" unique_id=1624421652]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027026916
+anchor_top = 0.027027007
+anchor_right = 0.9729731
+anchor_bottom = 0.97297305
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Dough" type="Sprite2D" parent="Table" unique_id=870874568 groups=["Cookable"]]
+z_index = 1
+position = Vector2(763.5, 89.49999)
+scale = Vector2(3.0312495, 3.0312495)
+texture = ExtResource("5_7n1ip")
+script = ExtResource("4_f5dhn")
+Is_Dough = true
+metadata/Cheese = false
+metadata/Sausage = false
+metadata/Pepperoni = false
+
+[node name="Area2D" type="Area2D" parent="Table/Dough" unique_id=514199306]
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Dough/Area2D" unique_id=1344381147]
+shape = SubResource("CircleShape2D_fvpbu")
+
+[node name="Cheese" type="Sprite2D" parent="Table" unique_id=406908657 groups=["Cheese", "Ingredient"]]
+z_index = 2
+position = Vector2(866, 89.49999)
+scale = Vector2(3.0312495, 3.0312495)
+texture = ExtResource("7_0i17j")
+script = ExtResource("4_f5dhn")
+
+[node name="Area2D" type="Area2D" parent="Table/Cheese" unique_id=1157790473]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Table/Cheese/Area2D" unique_id=810514068]
+shape = SubResource("CircleShape2D_una2h")
+
+[node name="Pepperoni" type="Sprite2D" parent="Table" unique_id=1802481 groups=["Ingredient", "Pepperoni"]]
+z_index = 3
+position = Vector2(1073, 89.49999)
+scale = Vector2(3.0312495, 3.0312495)
+texture = ExtResource("8_muljk")
+script = ExtResource("4_f5dhn")
+
+[node name="Area2D" type="Area2D" parent="Table/Pepperoni" unique_id=1412577243]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Table/Pepperoni/Area2D" unique_id=293946527]
+position = Vector2(-0.32989502, 0)
+shape = SubResource("CircleShape2D_f5dhn")
+
+[node name="Sausage" type="Sprite2D" parent="Table" unique_id=1944181120 groups=["Ingredient", "Sausage"]]
+z_index = 5
+position = Vector2(971, 89.49999)
+scale = Vector2(3.0312495, 3.0312495)
+texture = ExtResource("9_22soc")
+script = ExtResource("4_f5dhn")
+
+[node name="Area2D" type="Area2D" parent="Table/Sausage" unique_id=1403205496]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Sausage/Area2D" unique_id=128704190]
+shape = SubResource("CircleShape2D_f5dhn")
+
+[node name="Trashcan" type="Sprite2D" parent="Table" unique_id=1086689864]
+top_level = true
+position = Vector2(1044, 525)
+scale = Vector2(6, 6)
+texture = ExtResource("10_0i17j")
+script = ExtResource("11_muljk")
+
+[node name="Area2D" type="Area2D" parent="Table/Trashcan" unique_id=901459274]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Table/Trashcan/Area2D" unique_id=524798534]
+position = Vector2(-1.6666565, 6.75)
+shape = SubResource("RectangleShape2D_muljk")
+
+[node name="Trash" type="AudioStreamPlayer" parent="Table/Trashcan" unique_id=1119899211]
+stream = ExtResource("12_c16tw")
+
+[node name="Hand" type="Sprite2D" parent="." unique_id=1841742505]
+top_level = true
+z_index = 10
+position = Vector2(875, 626)
+scale = Vector2(5.9309206, 5.9309206)
+texture = ExtResource("8_una2h")
+script = ExtResource("8_obb38")
+
+[node name="Grab" type="AudioStreamPlayer" parent="Hand" unique_id=1180412370]
+stream = ExtResource("14_xxxt7")
+max_polyphony = 2
+
+[node name="PizzaOven" type="Sprite2D" parent="." unique_id=1863143917]
+z_index = 7
+position = Vector2(113, 528)
+scale = Vector2(3.125, 3.125)
+texture = ExtResource("10_una2h")
+script = ExtResource("11_obb38")
+
+[node name="ProgressBar" type="ProgressBar" parent="PizzaOven" unique_id=732159306]
+offset_left = -25.6
+offset_top = -1.2799997
+offset_right = 58.3976
+offset_bottom = 25.720001
+scale = Vector2(0.632399, 0.632399)
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/background = SubResource("StyleBoxFlat_f5dhn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fvpbu")
+exp_edit = true
+
+[node name="Area2D" type="Area2D" parent="PizzaOven" unique_id=2099365381]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PizzaOven/Area2D" unique_id=1818858560]
+shape = SubResource("CircleShape2D_1cr0k")
+
+[node name="Exit" type="Marker2D" parent="PizzaOven" unique_id=939515115]
+position = Vector2(51.84, 0)
+
+[node name="Eject" type="Button" parent="PizzaOven" unique_id=691638221]
+offset_left = -25.279999
+offset_top = 18.88
+offset_right = 2.2400017
+offset_bottom = 28.8
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_7n1ip")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xxxt7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0i17j")
+text = "EJECT"
+
+[node name="Ding" type="AudioStreamPlayer" parent="PizzaOven" unique_id=218583584]
+stream = ExtResource("17_22soc")
+
+[node name="Oven" type="AudioStreamPlayer" parent="PizzaOven" unique_id=1024343915]
+stream = ExtResource("19_wim1k")
+volume_db = -5.38
+
+[node name="Button" type="AudioStreamPlayer" parent="PizzaOven" unique_id=1768367792]
+stream = ExtResource("21_fq3cg")
+
+[node name="PizzaOven2" type="Sprite2D" parent="." unique_id=741109666]
+z_index = 7
+position = Vector2(113, 316.99997)
+scale = Vector2(3.125, 3.125)
+texture = ExtResource("10_una2h")
+script = ExtResource("11_obb38")
+
+[node name="ProgressBar" type="ProgressBar" parent="PizzaOven2" unique_id=325277962]
+offset_left = -25.6
+offset_top = -1.2799997
+offset_right = 58.3976
+offset_bottom = 25.720001
+scale = Vector2(0.632399, 0.632399)
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/background = SubResource("StyleBoxFlat_f5dhn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fvpbu")
+exp_edit = true
+
+[node name="Area2D" type="Area2D" parent="PizzaOven2" unique_id=198898442]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PizzaOven2/Area2D" unique_id=1859318241]
+shape = SubResource("CircleShape2D_1cr0k")
+
+[node name="Exit" type="Marker2D" parent="PizzaOven2" unique_id=1453028]
+position = Vector2(51.84, 0)
+
+[node name="Eject" type="Button" parent="PizzaOven2" unique_id=330971327]
+offset_left = -25.279999
+offset_top = 18.88
+offset_right = 2.2400017
+offset_bottom = 28.8
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_7n1ip")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xxxt7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0i17j")
+text = "EJECT"
+
+[node name="Ding" type="AudioStreamPlayer" parent="PizzaOven2" unique_id=987395498]
+stream = ExtResource("17_22soc")
+
+[node name="Oven" type="AudioStreamPlayer" parent="PizzaOven2" unique_id=1525791924]
+stream = ExtResource("19_wim1k")
+volume_db = -5.38
+
+[node name="Button" type="AudioStreamPlayer" parent="PizzaOven2" unique_id=787323897]
+stream = ExtResource("21_fq3cg")
+
+[node name="PizzaOven3" type="Sprite2D" parent="." unique_id=753167218]
+z_index = 7
+position = Vector2(113, 104)
+scale = Vector2(3.125, 3.125)
+texture = ExtResource("10_una2h")
+script = ExtResource("11_obb38")
+
+[node name="Ding" type="AudioStreamPlayer" parent="PizzaOven3" unique_id=1842877728]
+stream = ExtResource("17_22soc")
+
+[node name="ProgressBar" type="ProgressBar" parent="PizzaOven3" unique_id=1922035389]
+offset_left = -25.6
+offset_top = -1.2799997
+offset_right = 58.3976
+offset_bottom = 25.720001
+scale = Vector2(0.632399, 0.632399)
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/background = SubResource("StyleBoxFlat_f5dhn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fvpbu")
+exp_edit = true
+
+[node name="Area2D" type="Area2D" parent="PizzaOven3" unique_id=1881773189]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PizzaOven3/Area2D" unique_id=790643311]
+shape = SubResource("CircleShape2D_1cr0k")
+
+[node name="Exit" type="Marker2D" parent="PizzaOven3" unique_id=1972229792]
+position = Vector2(51.84, 0)
+
+[node name="Eject" type="Button" parent="PizzaOven3" unique_id=96374933]
+offset_left = -25.279999
+offset_top = 18.88
+offset_right = 2.2400017
+offset_bottom = 28.8
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_7n1ip")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xxxt7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0i17j")
+text = "EJECT"
+
+[node name="Oven" type="AudioStreamPlayer" parent="PizzaOven3" unique_id=334215795]
+stream = ExtResource("19_wim1k")
+volume_db = -5.38
+
+[node name="Button" type="AudioStreamPlayer" parent="PizzaOven3" unique_id=398323368]
+stream = ExtResource("21_fq3cg")
+
+[node name="Deploy" type="Sprite2D" parent="." unique_id=947648541]
+z_index = 7
+position = Vector2(1025, 324)
+scale = Vector2(3.125, 3.125)
+texture = ExtResource("15_s4ycj")
+script = ExtResource("16_7n1ip")
+
+[node name="Area2D" type="Area2D" parent="Deploy" unique_id=1913190238]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Deploy/Area2D" unique_id=472125518]
+shape = SubResource("CircleShape2D_1cr0k")
+
+[node name="Fire" type="Node" parent="." unique_id=471548056]
+
+[node name="Particle" parent="Fire" unique_id=1636208803 instance=ExtResource("26_1njbh")]
+top_level = true
+position = Vector2(233, 669.99994)
+rotation = -1.5707964
+scale = Vector2(6.86, 6.133)
+scale_amount_max = 19.61
+
+[node name="Particle2" parent="Fire" unique_id=2042490113 instance=ExtResource("26_1njbh")]
+top_level = true
+position = Vector2(415, 671.99994)
+rotation = -1.5707964
+scale = Vector2(6.86, 6.133)
+scale_amount_max = 19.61
+
+[node name="Particle3" parent="Fire" unique_id=1335095709 instance=ExtResource("26_1njbh")]
+top_level = true
+position = Vector2(621, 779)
+rotation = -1.5707964
+scale = Vector2(6.86, 6.133)
+scale_amount_max = 19.61
+
+[node name="Particle4" parent="Fire" unique_id=1424045362 instance=ExtResource("26_1njbh")]
+top_level = true
+position = Vector2(832, 652)
+rotation = -1.5707964
+scale = Vector2(6.86, 6.133)
+scale_amount_max = 19.61
+
+[node name="Particle5" parent="Fire" unique_id=1682477794 instance=ExtResource("26_1njbh")]
+top_level = true
+position = Vector2(1045, 777.99994)
+rotation = -1.5707964
+scale = Vector2(6.86, 6.133)
+scale_amount_max = 19.61
+
+[node name="GameOverScreen" type="Node2D" parent="." unique_id=873715328]
+visible = false
+top_level = true
+z_index = 1014
+position = Vector2(576, 324)
+
+[node name="Phone" type="Sprite2D" parent="GameOverScreen" unique_id=679265740]
+z_index = 1253
+position = Vector2(3.637979e-12, 51.999996)
+scale = Vector2(6.8749986, 6.8749986)
+texture = ExtResource("27_iaf12")
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen/Phone" unique_id=506297920]
+z_index = -1
+offset_left = -14.400013
+offset_top = -30.25456
+offset_right = 14.545452
+offset_bottom = 30.545446
+mouse_filter = 2
+
+[node name="PFP" type="Sprite2D" parent="GameOverScreen/Phone/ColorRect" unique_id=773688000]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(2.909103, 11.78183)
+scale = Vector2(0.1181817, 0.1181817)
+texture = ExtResource("5_7n1ip")
+
+[node name="Label3" type="Label" parent="GameOverScreen/Phone/ColorRect/PFP" unique_id=1444505216]
+offset_left = 23.38461
+offset_top = -8.615387
+offset_right = 219.38461
+offset_bottom = 51.384613
+scale = Vector2(0.51889616, 0.51889616)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 33
+text = "@pizzalover2007_"
+
+[node name="Label2" type="Label" parent="GameOverScreen/Phone/ColorRect" unique_id=1945976895]
+layout_mode = 0
+offset_left = 1.3090973
+offset_top = 14.836376
+offset_right = 197.3091
+offset_bottom = 74.83638
+scale = Vector2(0.13466471, 0.13466471)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+text = "This sucks!
+My pizza didnt arrive in  over
+1 MINUTE!!!!"
+
+[node name="Label3" type="Label" parent="GameOverScreen/Phone/ColorRect" unique_id=1951947274]
+layout_mode = 0
+offset_left = 14.400015
+offset_top = 28.218197
+offset_right = 250.40001
+offset_bottom = 88.2182
+scale = Vector2(0.0547243, 0.0547243)
+theme_override_colors/font_color = Color(0.5625, 0.5625, 0.5625, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+text = "27 people found this review helpful"
+
+[node name="Stars" type="TextureProgressBar" parent="GameOverScreen/Phone/ColorRect" unique_id=1032698990]
+top_level = true
+z_index = 1000
+layout_mode = 0
+offset_left = 516.0
+offset_top = 333.0
+offset_right = 676.17786
+offset_bottom = 365.0
+scale = Vector2(0.7464594, 0.7464594)
+step = 0.0
+value = 20.0
+texture_under = ExtResource("1_6pypa")
+texture_progress = ExtResource("2_s4ycj")
+
+[node name="ColorRect2" type="ColorRect" parent="GameOverScreen/Phone" unique_id=13073748]
+z_index = -1
+offset_left = -14.400013
+offset_top = -30.25456
+offset_right = 14.545452
+offset_bottom = -22.254559
+mouse_filter = 2
+color = Color(0.796875, 0.796875, 0.796875, 1)
+
+[node name="Label" type="Label" parent="GameOverScreen/Phone/ColorRect2" unique_id=1008974004]
+layout_mode = 0
+offset_left = 1.3090935
+offset_top = 3.7818189
+offset_right = 109.3091
+offset_bottom = 21.781818
+scale = Vector2(0.2042388, 0.2042388)
+theme_override_colors/font_color = Color(0, 0.5956452, 1, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+text = "Googol Reviews"
+
+[node name="Stars" type="Sprite2D" parent="GameOverScreen/Phone/ColorRect2" unique_id=1767188097]
+position = Vector2(25.232082, 5.5892334)
+scale = Vector2(0.114310026, 0.114310026)
+texture = ExtResource("2_s4ycj")
+region_enabled = true
+region_rect = Rect2(0, 0, 31, 32)
+
+[node name="Button" type="Button" parent="GameOverScreen/Phone" unique_id=742152624]
+offset_left = -6.400001
+offset_top = 7.709092
+offset_right = 56.581825
+offset_bottom = 29.709091
+scale = Vector2(0.19352508, 0.19352508)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_styles/normal = ExtResource("28_xhogb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_frovi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gue0w")
+text = "RETRY"
+script = ExtResource("30_gbqsx")
+scene = "res://Assets/Scenes/Main.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen" unique_id=563258675]
+z_index = -1
+offset_left = -2648.0
+offset_top = -1625.0
+offset_right = 2745.0
+offset_bottom = 1650.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4392157)
+
+[node name="Label" type="Label" parent="GameOverScreen" unique_id=2073887116]
+z_index = 2
+offset_left = -359.00003
+offset_top = -268.0
+offset_right = 33.99997
+offset_bottom = -241.0
+scale = Vector2(1.821423, 1.882422)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.484375, 0, 0.070124194, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 24
+text = "Your pizzaria's reputation got ruined ;("
+
+[node name="WinScreen" type="Node2D" parent="." unique_id=499457184]
+visible = false
+top_level = true
+z_index = 1014
+position = Vector2(576, 324)
+
+[node name="Phone" type="Sprite2D" parent="WinScreen" unique_id=741093594]
+z_index = 1253
+position = Vector2(3.637979e-12, 51.999996)
+scale = Vector2(6.8749986, 6.8749986)
+texture = ExtResource("27_iaf12")
+
+[node name="ColorRect" type="ColorRect" parent="WinScreen/Phone" unique_id=24745274]
+z_index = -1
+offset_left = -14.400013
+offset_top = -30.25456
+offset_right = 14.545452
+offset_bottom = 30.545446
+mouse_filter = 2
+
+[node name="PFP" type="Sprite2D" parent="WinScreen/Phone/ColorRect" unique_id=769667644]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(2.909103, 11.78183)
+scale = Vector2(0.1181817, 0.1181817)
+texture = ExtResource("5_7n1ip")
+
+[node name="Label3" type="Label" parent="WinScreen/Phone/ColorRect/PFP" unique_id=1085663847]
+offset_left = 23.38461
+offset_top = -8.615387
+offset_right = 219.38461
+offset_bottom = 51.384613
+scale = Vector2(0.51889616, 0.51889616)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 33
+text = "@foodcritic1_real23"
+
+[node name="Label2" type="Label" parent="WinScreen/Phone/ColorRect" unique_id=2110040254]
+layout_mode = 0
+offset_left = 1.3090973
+offset_top = 14.836376
+offset_right = 197.3091
+offset_bottom = 74.83638
+scale = Vector2(0.13466471, 0.13466471)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+text = "BEST PIZZERIA IN THE
+TOWN!!!"
+
+[node name="Label3" type="Label" parent="WinScreen/Phone/ColorRect" unique_id=571738600]
+layout_mode = 0
+offset_left = 14.400015
+offset_top = 28.218197
+offset_right = 250.40001
+offset_bottom = 88.2182
+scale = Vector2(0.0547243, 0.0547243)
+theme_override_colors/font_color = Color(0.5625, 0.5625, 0.5625, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+text = "125 people found this review helpful"
+
+[node name="Stars" type="TextureProgressBar" parent="WinScreen/Phone/ColorRect" unique_id=1535933583]
+top_level = true
+z_index = 2739
+layout_mode = 0
+offset_left = 516.0
+offset_top = 333.0
+offset_right = 676.17786
+offset_bottom = 365.0
+scale = Vector2(0.7464594, 0.7464594)
+step = 0.0
+value = 100.0
+texture_under = ExtResource("1_6pypa")
+texture_progress = ExtResource("2_s4ycj")
+
+[node name="ColorRect2" type="ColorRect" parent="WinScreen/Phone" unique_id=456852647]
+z_index = -1
+offset_left = -14.400013
+offset_top = -30.25456
+offset_right = 14.545452
+offset_bottom = -22.254559
+mouse_filter = 2
+color = Color(0.796875, 0.796875, 0.796875, 1)
+
+[node name="Label" type="Label" parent="WinScreen/Phone/ColorRect2" unique_id=2120650211]
+layout_mode = 0
+offset_left = 1.3090935
+offset_top = 3.7818189
+offset_right = 109.3091
+offset_bottom = 21.781818
+scale = Vector2(0.2042388, 0.2042388)
+theme_override_colors/font_color = Color(0, 0.5956452, 1, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+text = "Googol Reviews"
+
+[node name="Stars" type="Sprite2D" parent="WinScreen/Phone/ColorRect2" unique_id=1644652695]
+position = Vector2(25.232082, 5.5892334)
+scale = Vector2(0.114310026, 0.114310026)
+texture = ExtResource("2_s4ycj")
+region_enabled = true
+region_rect = Rect2(0, 0, 31, 32)
+
+[node name="Button" type="Button" parent="WinScreen/Phone" unique_id=1778857433]
+offset_left = -6.400001
+offset_top = 7.709092
+offset_right = 56.581825
+offset_bottom = 29.709091
+scale = Vector2(0.19352508, 0.19352508)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_styles/normal = ExtResource("28_xhogb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_frovi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gue0w")
+text = "RETRY"
+script = ExtResource("30_gbqsx")
+scene = "res://Assets/Scenes/Main.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="WinScreen" unique_id=167930681]
+z_index = -1
+offset_left = -2648.0
+offset_top = -1625.0
+offset_right = 2745.0
+offset_bottom = 1650.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.4392157)
+
+[node name="Label" type="Label" parent="WinScreen" unique_id=2022257706]
+z_index = 2
+offset_left = -359.00003
+offset_top = -268.0
+offset_right = 33.99997
+offset_bottom = -241.0
+scale = Vector2(1.821423, 1.882422)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.625, 0.035880357, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("11_xycqk")
+theme_override_font_sizes/font_size = 24
+text = "You got promoted!"
+horizontal_alignment = 1
+
+[node name="Countdown" type="Label" parent="." unique_id=583750529]
+visible = false
+z_index = 11
+offset_left = 421.00003
+offset_top = 447.00003
+offset_right = 663.0
+offset_bottom = 470.00003
+scale = Vector2(1.3251362, 1.3251362)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.20784314)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 20
+text = "Time Till Closing:"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="Countdown" unique_id=701339520]
+wait_time = 30.0
+one_shot = true
+
+[node name="Time" type="Label" parent="Countdown" unique_id=926857545]
+z_index = 1
+layout_mode = 0
+offset_top = 24.0
+offset_right = 242.0
+offset_bottom = 47.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.20784314)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 30
+text = "0:30"
+horizontal_alignment = 1

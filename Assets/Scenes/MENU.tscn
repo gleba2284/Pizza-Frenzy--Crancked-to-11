@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://blfcj74fqivyg"]
+
+[ext_resource type="Texture2D" uid="uid://dmh10xv1j2yru" path="res://Assets/Textures/Wood texture.png" id="1_biw2i"]
+[ext_resource type="Texture2D" uid="uid://bmkayegnvhtc7" path="res://Assets/Textures/Ingredients/Dough.png" id="1_cfkbg"]
+[ext_resource type="Script" uid="uid://dlbaewticjfxg" path="res://Assets/Scripts/Order.gd" id="2_crcmc"]
+[ext_resource type="Texture2D" uid="uid://cjyr1qf4hsl1s" path="res://Assets/Textures/Ingredients/Cheese.png" id="3_fsyn0"]
+[ext_resource type="Texture2D" uid="uid://sl5cwgrkrx71" path="res://Assets/Textures/Ingredients/Pepperoni.png" id="4_g18hm"]
+[ext_resource type="Texture2D" uid="uid://dks4jhl3g7n42" path="res://Assets/Textures/Ingredients/Sausage.png" id="5_7nler"]
+[ext_resource type="PackedScene" uid="uid://dw663o8im6whe" path="res://Assets/Scenes/Fire.tscn" id="7_o7rkx"]
+[ext_resource type="FontFile" uid="uid://clhmk7s78gxaf" path="res://Assets/Fonts/Tiny5-VariableFont_BLED,JITT,ROND,wdth,wght.ttf" id="8_ad8ow"]
+[ext_resource type="StyleBox" uid="uid://coyoyvuidy3qm" path="res://Assets/Scenes/ButtonModular.tres" id="9_6gip4"]
+[ext_resource type="Texture2D" uid="uid://csiwh3w3ls2o7" path="res://Assets/Textures/Button.png" id="10_fogso"]
+[ext_resource type="Script" uid="uid://cxsblegio0cg" path="res://Assets/Scripts/SceneChange.gd" id="11_41p0d"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5q6qc"]
+texture = ExtResource("10_fogso")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+modulate_color = Color(0.57421875, 0.57421875, 0.57421875, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tsumu"]
+texture = ExtResource("10_fogso")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+modulate_color = Color(0.84375, 0.84375, 0.84375, 1)
+
+[node name="Menu" type="Node2D" unique_id=1492234812]
+
+[node name="Order" type="TextureRect" parent="." unique_id=431337053]
+self_modulate = Color(1, 0.676264, 0.48496717, 1)
+top_level = true
+z_index = 1
+custom_minimum_size = Vector2(16, 16.16)
+offset_left = 700.0
+offset_top = 297.0
+offset_right = 716.0
+offset_bottom = 313.16
+scale = Vector2(14.871633, 14.871633)
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("1_cfkbg")
+expand_mode = 1
+script = ExtResource("2_crcmc")
+
+[node name="Cheese" type="TextureRect" parent="Order" unique_id=1765234454]
+z_index = 1
+custom_minimum_size = Vector2(16, 16.16)
+layout_mode = 0
+offset_left = 0.2376709
+offset_right = 16.23767
+offset_bottom = 16.160002
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("3_fsyn0")
+expand_mode = 1
+
+[node name="Pepperoni" type="TextureRect" parent="Order" unique_id=356902719]
+z_index = 2
+custom_minimum_size = Vector2(16, 16.16)
+layout_mode = 0
+offset_left = 0.2376709
+offset_right = 16.23767
+offset_bottom = 16.160002
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("4_g18hm")
+expand_mode = 1
+
+[node name="Sausage" type="TextureRect" parent="Order" unique_id=2083809410]
+z_index = 3
+custom_minimum_size = Vector2(16, 16.16)
+layout_mode = 0
+offset_left = 0.2376709
+offset_right = 16.23767
+offset_bottom = 16.160002
+size_flags_horizontal = 17
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("5_7nler")
+expand_mode = 1
+
+[node name="Table" type="TextureRect" parent="." unique_id=1586842142]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -549.0
+offset_top = -405.0
+offset_right = 136.98389
+offset_bottom = 24.583862
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.3658628, 3.3658628)
+size_flags_horizontal = 19
+size_flags_vertical = 19
+texture = ExtResource("1_biw2i")
+stretch_mode = 1
+
+[node name="Particle" parent="." unique_id=1636208803 instance=ExtResource("7_o7rkx")]
+top_level = true
+z_index = 5
+position = Vector2(872, 388)
+rotation = -1.546687
+scale = Vector2(4.3289466, 4.3289466)
+emitting = true
+scale_amount_max = 9.35
+
+[node name="Particle2" parent="." unique_id=1667097353 instance=ExtResource("7_o7rkx")]
+top_level = true
+z_index = 5
+position = Vector2(755, 432.00003)
+rotation = -1.546687
+scale = Vector2(4.3289466, 4.3289466)
+emitting = true
+scale_amount_max = 9.35
+
+[node name="Particle3" parent="." unique_id=1431179613 instance=ExtResource("7_o7rkx")]
+top_level = true
+z_index = 5
+position = Vector2(852.00006, 506)
+rotation = -1.546687
+scale = Vector2(4.3289466, 4.3289466)
+emitting = true
+gravity = Vector2(0, 0)
+initial_velocity_min = 68.63
+initial_velocity_max = 147.06
+damping_max = 100.0
+scale_amount_max = 9.35
+
+[node name="Button" type="Button" parent="." unique_id=1236193346]
+offset_left = 171.00002
+offset_top = 297.00003
+offset_right = 252.33571
+offset_bottom = 325.41116
+scale = Vector2(2.5400307, 2.5400307)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_ad8ow")
+theme_override_styles/normal = ExtResource("9_6gip4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5q6qc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tsumu")
+text = "PLAY"
+script = ExtResource("11_41p0d")
+scene = "res://Assets/Scenes/Main.tscn"
+
+[node name="Label" type="Label" parent="." unique_id=2058651930]
+offset_left = 118.0
+offset_top = 147.0
+offset_right = 618.0
+offset_bottom = 242.0
+theme_override_font_sizes/font_size = 81
+text = "PIZZA FRENZY"
